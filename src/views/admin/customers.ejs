@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers - Rajtilak E-Commerce</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    
+    .dashboard-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .sidebar {
+      width: 250px;
+      background-color: #ba1717;
+      color: white;
+      padding: 20px 0;
+    }
+    
+    .sidebar-header {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 20px;
+    }
+    
+    .sidebar-header h2 {
+      font-size: 24px;
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+    }
+    
+    .sidebar-menu li {
+      padding: 10px 20px;
+    }
+    
+    .sidebar-menu a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    
+    .sidebar-menu i {
+      margin-right: 10px;
+    }
+    
+    .sidebar-menu a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .content-section {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .btn {
+      background-color: #ba1717;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn:hover {
+      background-color: #9f1414;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    table th, table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    table th {
+      background-color: #f5f5f5;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .actions a {
+      color: #ba1717;
+      text-decoration: none;
+    }
+    
+    .actions a:hover {
+      text-decoration: underline;
+    }
+    
+    .search-box {
+      display: flex;
+      margin-bottom: 20px;
+    }
+    
+    .search-box input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .search-box button {
+      background-color: #ba1717;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    
+    .pagination button {
+      background-color: #f0f0f0;
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    
+    .pagination button.active {
+      background-color: #ba1717;
+      color: white;
+      border-color: #ba1717;
+    }
+    
+    .pagination button:hover:not(.active) {
+      background-color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>Rajtilak Admin</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="/admin/products"><i class="fas fa-box"></i> Products</a></li>
+        <li><a href="/admin/orders"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+        <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+        <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+    
+    <div class="main-content">
+      <div class="header">
+        <h1>Customers</h1>
+      </div>
+      
+      <div class="content-section">
+        <div class="section-header">
+          <h2>All Customers</h2>
+        </div>
+        
+        <div class="search-box">
+          <input type="text" id="customerSearch" placeholder="Search customers by name, email, or phone...">
+          <button type="button" id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Join Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody">
+            <% customers.forEach(customer => { %>
+              <tr>
+                <td><%= customer.id %></td>
+                <td><%= customer.name %></td>
+                <td><%= customer.email || 'N/A' %></td>
+                <td><%= customer.phone %></td>
+                <td><%= new Date(customer.created_at).toLocaleDateString() %></td>
+                <td class="actions">
+                  <a href="/admin/customers/<%= customer.id %>">View Details</a>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+        
+        <div class="pagination">
+          <button id="prevBtn">Previous</button>
+          <button class="active" id="currentPage">1</button>
+          <button id="nextBtn">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('customerSearch');
+      const searchBtn = document.getElementById('searchBtn');
+      const customerTableBody = document.getElementById('customerTableBody');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const currentPageSpan = document.getElementById('currentPage');
+      
+      // Search functionality
+      searchBtn.addEventListener('click', () => {
+        const searchTerm = searchInput.value.toLowerCase();
+        const rows = customerTableBody.getElementsByTagName('tr');
+        
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          const text = row.textContent.toLowerCase();
+          
+          if (text.includes(searchTerm)) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        }
+      });
+      
+      // Pagination functionality (basic example)
+      let currentPage = 1;
+      const itemsPerPage = 10;
+      
+      function showPage(page) {
+        const rows = customerTableBody.getElementsByTagName('tr');
+        
+        for (let i = 0; i < rows.length; i++) {
+          if (i >= (page - 1) * itemsPerPage && i < page * itemsPerPage) {
+            rows[i].style.display = '';
+          } else {
+            rows[i].style.display = 'none';
+          }
+        }
+        
+        currentPageSpan.textContent = page;
+      }
+      
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          showPage(currentPage);
+        }
+      });
+      
+      nextBtn.addEventListener('click', () => {
+        const rows = customerTableBody.getElementsByTagName('tr');
+        const totalPages = Math.ceil(rows.length / itemsPerPage);
+        
+        if (currentPage < totalPages) {
+          currentPage++;
+          showPage(currentPage);
+        }
+      });
+      
+      // Initialize first page
+      showPage(1);
+    });
+  </script>
+</body>
+</html>

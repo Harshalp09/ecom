@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details - Rajtilak E-Commerce</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    /* Add your CSS styles here */
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>Rajtilak Admin</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="/admin/products"><i class="fas fa-box"></i> Products</a></li>
+        <li><a href="/admin/orders"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+        <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+        <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+    
+    <div class="main-content">
+      <div class="header">
+        <h1>Order Details</h1>
+      </div>
+      
+      <div class="content-section">
+        <div class="order-info">
+          <h2>Order #<%= order.id %></h2>
+          <p><strong>Customer:</strong> <%= order.customer_name %></p>
+          <p><strong>Phone:</strong> <%= order.customer_phone %></p>
+          <p><strong>Date:</strong> <%= new Date(order.created_at).toLocaleString() %></p>
+          <p><strong>Status:</strong> <%= order.status %></p>
+          <p><strong>Total Amount:</strong> ₹<%= order.total_amount %></p>
+          <p><strong>Shipping Address:</strong> <%= order.shipping_address %></p>
+        </div>
+        
+        <div class="order-items">
+          <h3>Order Items</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Image</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% items.forEach(item => { %>
+                <tr>
+                  <td><%= item.product_name %></td>
+                  <td>
+                    <img src="<%= item.image_url || '/images/placeholder.jpg' %>" alt="<%= item.product_name %>" style="width: 50px; height: 50px; object-fit: cover;">
+                  </td>
+                  <td>₹<%= item.price %></td>
+                  <td><%= item.quantity %></td>
+                  <td>₹<%= (item.price * item.quantity).toFixed(2) %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="order-actions">
+          <a href="/admin/orders" class="btn">Back to Orders</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

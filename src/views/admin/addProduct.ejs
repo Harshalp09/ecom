@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product - Rajtilak E-Commerce</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    
+    .dashboard-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .sidebar {
+      width: 250px;
+      background-color: #ba1717;
+      color: white;
+      padding: 20px 0;
+    }
+    
+    .sidebar-header {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 20px;
+    }
+    
+    .sidebar-header h2 {
+      font-size: 24px;
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+    }
+    
+    .sidebar-menu li {
+      padding: 10px 20px;
+    }
+    
+    .sidebar-menu a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    
+    .sidebar-menu i {
+      margin-right: 10px;
+    }
+    
+    .sidebar-menu a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .content-section {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .form-group textarea {
+      height: 100px;
+      resize: vertical;
+    }
+    
+    .image-upload-container {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .image-preview {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .image-preview .remove-image {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background-color: rgba(255, 255, 255, 0.7);
+      color: #ba1717;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .image-upload-label {
+      display: inline-block;
+      background-color: #f0f0f0;
+      color: #333;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    
+    .image-upload-label:hover {
+      background-color: #e0e0e0;
+    }
+    
+    .image-upload-label i {
+      margin-right: 5px;
+    }
+    
+    .btn {
+      background-color: #ba1717;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .btn:hover {
+      background-color: #9f1414;
+    }
+    
+    .btn-secondary {
+      background-color: #6c757d;
+    }
+    
+    .btn-secondary:hover {
+      background-color: #5a6268;
+    }
+    
+    .form-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .image-upload-container {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .image-preview {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .image-preview .remove-image {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background-color: rgba(255, 255, 255, 0.7);
+      color: #ba1717;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .image-upload-label {
+      display: inline-block;
+      background-color: #f0f0f0;
+      color: #333;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    
+    .image-upload-label:hover {
+      background-color: #e0e0e0;
+    }
+    
+    .image-upload-label i {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>Rajtilak Admin</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li><a href="/admin/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="/admin/products"><i class="fas fa-box"></i> Products</a></li>
+        <li><a href="/admin/orders"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+        <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+        <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </div>
+    
+    <div class="main-content">
+      <div class="header">
+        <h1>Add Product</h1>
+      </div>
+      
+      <div class="content-section">
+        <form action="/admin/products/add" method="POST" enctype="multipart/form-data" id="product-form">
+          <div class="form-group">
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="price">Price (₹)</label>
+            <input type="number" id="price" name="price" min="0" step="0.01" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="stock">Stock</label>
+            <input type="number" id="stock" name="stock" min="0" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="category_id">Category</label>
+            <select id="category_id" name="category_id" required>
+              <option value="">Select a category</option>
+              <% categories.forEach(category => { %>
+                <option value="<%= category.id %>"><%= category.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Product Images</label>
+            <div class="image-upload-container" id="image-preview-container">
+              <!-- Image previews will be added here -->
+            </div>
+            <label for="images" class="image-upload-label">
+              <i class="fas fa-plus"></i> Add Images
+            </label>
+            <input type="file" id="images" name="images" accept="image/*" multiple style="display: none;">
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn">Save Product</button>
+            <a href="/admin/products" class="btn btn-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const imageInput = document.getElementById('images');
+      const imagePreviewContainer = document.getElementById('image-preview-container');
+      const productForm = document.getElementById('product-form');
+      
+      // Handle image selection
+      imageInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files);
+        
+        files.forEach(file => {
+          if (!file.type.startsWith('image/')) {
+            return;
+          }
+          
+          const reader = new FileReader();
+          
+          reader.onload = (e) => {
+            const imagePreview = document.createElement('div');
+            imagePreview.className = 'image-preview';
+            
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            
+            const removeButton = document.createElement('button');
+            removeButton.className = 'remove-image';
+            removeButton.type = 'button';
+            removeButton.innerHTML = '<i class="fas fa-times"></i>';
+            
+            removeButton.addEventListener('click', () => {
+              imagePreview.remove();
+              
+              // Create a new FileList without the removed file
+              const dataTransfer = new DataTransfer();
+              const files = Array.from(imageInput.files);
+              
+              files.forEach(f => {
+                if (f !== file) {
+                  dataTransfer.items.add(f);
+                }
+              });
+              
+              imageInput.files = dataTransfer.files;
+            });
+            
+            imagePreview.appendChild(img);
+            imagePreview.appendChild(removeButton);
+            imagePreviewContainer.appendChild(imagePreview);
+          };
+          
+          reader.readAsDataURL(file);
+        });
+      });
+      
+      // Form submission validation
+      productForm.addEventListener('submit', (e) => {
+        const name = document.getElementById('name').value.trim();
+        const price = document.getElementById('price').value;
+        const stock = document.getElementById('stock').value;
+        const category_id = document.getElementById('category_id').value;
+        
+        if (!name || !price || !stock || !category_id) {
+          e.preventDefault();
+          alert('Please fill all required fields.');
+          return;
+        }
+        
+        if (parseFloat(price) <= 0) {
+          e.preventDefault();
+          alert('Price must be greater than 0.');
+          return;
+        }
+        
+        if (parseInt(stock) < 0) {
+          e.preventDefault();
+          alert('Stock cannot be negative.');
+          return;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
